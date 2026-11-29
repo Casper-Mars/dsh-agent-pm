@@ -4,7 +4,7 @@
  * 断言分三层：
  *   1. 外层形状：恰好一个 `insert` 条目，且**没有任何**直接挂在外层的覆盖条目；
  *   2. 插入顺序与身份：领域插件 / preset 注册表 / 唯一 preset，id 顺序固定；
- *   3. 工具面：恰好 12 项（角色资产 + echuan/task 子路径 + 7 个工具 + plan-mode 组 + workflow 组），顺序固定；
+ *   3. 工具面：恰好 15 项（角色资产 + echuan/task 子路径 + 7 个工具 + plan-mode 组 + workflow 组 + compaction 组），顺序固定；
  *   4. 工具面只允许 tool-todo 与 cordis:group 带 config，其余工具带 config 即失败（防误加覆盖）。
  *
  * 结构断言一律走真实 YAML 解析（`yaml` 包），不用正则猜结构；只有「全文禁词」
@@ -37,6 +37,7 @@ const EXPECTED_PLUGINS = [
   { id: 'tool-subagent-fork', name: '@deepseek-ai/dsh-tool-subagent' },
   { id: 'planning', name: 'cordis:group' },
   { id: 'workflow', name: 'cordis:group' },
+  { id: 'compaction', name: 'cordis:group' },
 ] as const
 
 interface PatchPlugin {
@@ -130,17 +131,17 @@ describe('cordis.patch.yml preset 配置', () => {
     expect((config.description as string).trim()).not.toBe('')
   })
 
-  it('preset.plugins 恰好 10 项，id / name 顺序与契约一致', () => {
+  it('preset.plugins 恰好 15 项，id / name 顺序与契约一致', () => {
     const plugins = presetPlugins()
-    expect(plugins).toHaveLength(14)
+    expect(plugins).toHaveLength(15)
     expect(plugins.map((item) => item.id)).toEqual(EXPECTED_PLUGINS.map((item) => item.id))
     expect(plugins.map((item) => item.name)).toEqual(EXPECTED_PLUGINS.map((item) => item.name))
   })
 
-  it('数量守卫：preset.plugins 少于 14 项或多于 14 项都失败', () => {
+  it('数量守卫：preset.plugins 少于 15 项或多于 15 项都失败', () => {
     const plugins = presetPlugins()
-    expect(plugins.length, `工具数不足 14（当前 ${plugins.length} 项）`).toBeGreaterThanOrEqual(14)
-    expect(plugins.length, `工具数超过 14（当前 ${plugins.length} 项）`).toBeLessThanOrEqual(14)
+    expect(plugins.length, `工具数不足 15（当前 ${plugins.length} 项）`).toBeGreaterThanOrEqual(15)
+    expect(plugins.length, `工具数超过 15（当前 ${plugins.length} 项）`).toBeLessThanOrEqual(15)
   })
 
   it('tool-presentation 固定 ptc 呈现方式', () => {
@@ -156,7 +157,7 @@ describe('cordis.patch.yml preset 配置', () => {
   })
 
   it('除 tool-todo、tool-subagent-fork 与 cordis:group 外不得带 config（防止误加覆盖）', () => {
-    const groups = new Set(['planning', 'workflow'])
+    const groups = new Set(['planning', 'workflow', 'compaction'])
     const exempt = new Set(['tool-todo', 'tool-subagent-fork', 'tool-presentation'])
     const others = presetPlugins().filter((item) => !exempt.has(String(item.id)) && !groups.has(String(item.id)))
     expect(others.length).toBeGreaterThan(0)
