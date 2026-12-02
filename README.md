@@ -1,8 +1,8 @@
-# dsh-agent-pm
+# @casper-mars/dsh-agent-pm
 
 > 在本仓库工作的 agent 请先读 [AGENTS.md](./AGENTS.md)。
 
-`dsh-agent-pm` 是 dsh 的**市场部经理（产品经理）领域原生单包**：装这一个包，就能得到
+`@casper-mars/dsh-agent-pm` 是 dsh 的**市场部经理（产品经理）领域原生单包**：装这一个包，就能得到
 
 - **PM persona**：由 preset 层的 `pm-assets` 注册进该 preset 的 system prompt，随 preset 组合启停；
 - **11 个只读领域 Skill**：覆盖洞察、定义、排序、交接、发布、度量、复盘、市场、仓库运营与组织沟通；
@@ -37,7 +37,7 @@ dsh --profile <p> --dump-config | grep -E "agent-preset-registry|preset-pm|pm-as
 ```
 
 应能看到 preset `pm` 的首项
-`pm-assets`（`dsh-agent-pm/assets`）、`agent-preset-registry.default: pm`。
+`pm-assets`（`@casper-mars/dsh-agent-pm/assets`）、`agent-preset-registry.default: pm`。
 以及唯一的 preset `pm`。宿主层不再有领域插件，只有 preset 注册表与这一个 preset。
 
 ## 技能
@@ -133,7 +133,7 @@ node scripts/verify-install.mjs --assets /path/to/skills
 ### 运行时装配
 
 1. `cordis.patch.yml` 插入 `agent-preset-registry`（default=`pm`）与 preset `pm`；
-2. preset 首项挂 `dsh-agent-pm/assets`：它在每个 agent 的 scope 里注册领域 Skill（正文读
+2. preset 首项挂 `@casper-mars/dsh-agent-pm/assets`：它在每个 agent 的 scope 里注册领域 Skill（正文读
    `skills/<name>/SKILL.md`）与 PM persona（`deployment:persona-prefix` 槽位），
    中途失败原子回滚，卸载按 LIFO 反注册；
 3. persona 与 Skill 都落在 **preset 层**：单 host 装多个角色包时不会并成一份，

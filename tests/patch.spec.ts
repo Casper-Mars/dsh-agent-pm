@@ -23,9 +23,9 @@ const PRESET_PACKAGE = '@deepseek-ai/dsh-agent-preset'
 
 /** 工具面契约：顺序、id、npm 包名都固定，不多不少。 */
 const EXPECTED_PLUGINS = [
-  { id: 'pm-assets', name: 'dsh-agent-pm/assets' },
+  { id: 'pm-assets', name: '@casper-mars/dsh-agent-pm/assets' },
   { id: 'tool-presentation', name: '@deepseek-ai/dsh-agent-tool-presentation' },
-  { id: 'echuan-tools', name: 'dsh-echuan/tools/requester' },
+  { id: 'echuan-tools', name: '@casper-mars/dsh-echuan/tools/requester' },
   { id: 'task-tools', name: 'dsh-agent-base/tools/task-readonly' },
   { id: 'tool-fs', name: '@deepseek-ai/dsh-tool-fs' },
   { id: 'tool-bash', name: '@deepseek-ai/dsh-tool-bash' },
@@ -188,7 +188,7 @@ describe('cordis.patch.yml 禁词', () => {
 describe('工具面 preset 化', () => {
   it('pm 挂 echuan requester + core task-readonly', () => {
     const names = presetPlugins().map((item) => item.name)
-    expect(names).toContain('dsh-echuan/tools/requester')
+    expect(names).toContain('@casper-mars/dsh-echuan/tools/requester')
     expect(names).toContain('dsh-agent-base/tools/task-readonly')
   })
 })

@@ -145,8 +145,8 @@ async function main() {
       const own = roster.find((item) => (item.id ?? item.config?.id) === EXPECTED_DEFAULT_PRESET)
       const declared = own?.plugins ?? own?.config?.plugins
       if (Array.isArray(declared)) {
-        const hasAssets = declared.some((entry) => String(entry?.name ?? '').includes('dsh-agent-pm/assets'))
-        if (hasAssets) pass('preset 声明了角色资产插件 dsh-agent-pm/assets')
+        const hasAssets = declared.some((entry) => String(entry?.name ?? '').includes('@casper-mars/dsh-agent-pm/assets'))
+        if (hasAssets) pass('preset 声明了角色资产插件 @casper-mars/dsh-agent-pm/assets')
         else fail('preset 未声明 dsh-agent-pm/assets：领域 Skill 不会进 preset 层')
       }
     }

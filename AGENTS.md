@@ -4,7 +4,7 @@
 
 ## 1. 这个仓库是什么
 
-`dsh-agent-pm` 是 dsh 的市场部经理（产品经理）领域**原生单包**，产物是「人设 + 10 个只读
+`@casper-mars/dsh-agent-pm` 是 dsh 的市场部经理（产品经理）领域**原生单包**，产物是「人设 + 10 个只读
 Skill + agent preset」，不是业务应用。
 
 - **原生单包**：不依赖任何外部 agent core 包；`dsh plugin add` 装本包即可。
