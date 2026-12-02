@@ -45,7 +45,7 @@ whenToUse: 写或改 PRD、写 PR-FAQ、评审需求文档、补或评审 AC 时
 5. **写 AC**：每条三要素（前置、动作、可观察结果），一条只验一件事。写法见 `references/ac-examples.md`。
 6. **写指标**：口径、基线、目标值、观察窗口、数据来源，五项缺一不可。
 7. **写依赖、风险、未决**：无未决直接写「无」；有未决则每项有决策人、截止时间、未定前默认动作。
-8. **自检**：`m` / `l` 按 `references/checklists.md` 十项逐条验，并核对决策简报六段齐全；`xs` / `s` 只查三条：AC 可观察、字数不超上限、正文没有看不懂的句子。语言纪律见 `references/language.md`，事实/结论/范围三查见 `references/doc-checks.md`。
+8. **自检**：`m` / `l` 按门禁表 1–10 逐条验（执行方式见 `references/checklists.md`），并核对决策简报六段齐全；`xs` / `s` 只查三条：AC 可观察、字数不超上限、正文没有看不懂的句子。语言纪律见 `references/language.md`，事实/结论/范围三查见 `references/doc-checks.md`。
 9. **按模板成文**：`xs` / `s` 已在第 0 步用模板产出，不重复；`m` 用 `assets/prd-template.md`，面向管理层或从用户视角倒推时用 `assets/prfq-template.md`。
 10. **检查可交接性**：DoR 见 `references/dor.md`，不过就不算完成。
 
