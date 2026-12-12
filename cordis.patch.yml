@@ -35,7 +35,7 @@
           - id: echuan-tools
             name: '@casper-mars/dsh-echuan/tools/requester'
           - id: task-tools
-            name: dsh-agent-base/tools/task-readonly
+            name: '@casper-mars/dsh-agent-base/tools/task-readonly'
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'
           - id: tool-bash
